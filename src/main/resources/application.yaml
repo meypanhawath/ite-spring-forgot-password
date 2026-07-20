@@ -1,0 +1,40 @@
+
+keycloak:
+  server-url: http://localhost:8080
+  realm: ite-kc
+  client-id: postman-client
+  client-secret: bN5vDxLp8QzW74M2ElKjHgF639V5rk8P
+
+file:
+    client-path: /files
+    storage-location: /home/raz/Pictures/ite-file-upload-storage/
+    base-url: http://localhost:${server.port}${file.client-path}/
+
+spring:
+
+    security:
+      oauth2:
+        resourceserver:
+          jwt:
+            issuer-uri: http://localhost:8080/realms/ite-kc
+    servlet:
+      multipart:
+        max-file-size: 5MB
+        max-request-size: 30MB
+
+    application:
+      name: product-api-simple-demo
+
+    datasource:
+      url: ${DB_URL}
+      username: ${DB_USER}
+      password: ${DB_PASSWORD}
+    jpa:
+      hibernate:
+        ddl-auto:  create-drop
+      show-sql: true
+      properties:
+        hibernate:
+          format_sql: true
+server:
+  port: 1234
